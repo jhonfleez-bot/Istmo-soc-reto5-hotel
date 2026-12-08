@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: cowrie-honeypot
+    ports:
+      - "172.16.10.20:2222:2222"
+    volumes:
+      - ./logs:/cowrie/cowrie-git/var/log/cowrie
+    networks:
+      - red_dmz
+    restart: always
+
+networks:
+  red_dmz:
+    external: true
+    name: red_dmz
