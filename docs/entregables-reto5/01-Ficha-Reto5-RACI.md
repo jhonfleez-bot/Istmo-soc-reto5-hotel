@@ -13,6 +13,8 @@ El Hotel Casa Bahía depende de su plataforma digital de reservas y servicios en
 ## 3. Pregunta Esencial
 > *¿Cómo convertir al atacante en una fuente de inteligencia sin poner en riesgo los sistemas reales?*
 
+**Respuesta:** Se logra desacoplando la superficie expuesta de los activos críticos mediante una arquitectura de engaño segmentada y automatizada. El riesgo sobre los sistemas reales del Hotel Casa Bahía (`WIN-SRV22` en la LAN `10.0.10.0/24`) se neutraliza desplegando un honeypot **Cowrie** contenedorizado dentro de una zona desmilitarizada (`DMZ 172.16.10.0/24`), publicado únicamente mediante redirección controlada (`VIP DNAT` en FortiGate-VM hacia `TCP/2222`), con enrutamiento basado en políticas (PBR) en `UBU-SOC` y la política explícita `DMZ-a-LAN-Deny` que impide todo movimiento lateral. A su vez, cada interacción del intruso en el señuelo (credenciales, comandos y descargas) se ingesta en **Wazuh SIEM**, se enriquece con Inteligencia de Amenazas (**lista CDB `ioc-atacantes`** y **VirusTotal**) y dispara **Shuffle SOAR** para bloquear automáticamente la IP atacante en FortiGate-VM en menos de dos minutos.
+
 ## 4. Objetivos del Reto 5
 - **Objetivo general:** Implementar un esquema de engaño y automatización defensiva con Cowrie, CTI y respuestas automatizadas en Wazuh, para detectar y contener ataques de forma temprana.
 - **Objetivos específicos:**
