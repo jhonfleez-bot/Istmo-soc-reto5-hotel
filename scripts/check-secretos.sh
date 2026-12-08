@@ -7,7 +7,7 @@ PATRONES='([[:alnum:]_]*token|api[_-]?key|password|passwd|secret|hook_url)[[:spa
 
 coincidencias="$(find "$ROOT" -type f ! -path "$ROOT/.git/*" ! -path "$ROOT/scripts/check-secretos.sh" -print0 \
   | xargs -0 -r grep -nI -E "$PATRONES" 2>/dev/null \
-  | grep -Ev 'REDACTED_(VT_API_KEY|FORTIGATE_API_TOKEN|SMTP_APP_PASSWORD)|webhook_<ID>|<FORMSPREE_ID>|tu-correo@ejemplo\.com|example\.wazuh\.com' || true)"
+  | grep -Ev 'REDACTED_(VT_API_KEY|FORTIGATE_API_TOKEN|SMTP_APP_PASSWORD)|webhook_<ID>|<FORMSPREE_ID>|tu-correo@ejemplo\.com|example.wazuh.com|44d88612fea8a8f36de82e1278abb02f' || true)"
 
 if [[ -n "$coincidencias" ]]; then
   printf 'ERROR: posibles secretos o datos sensibles encontrados:\n%s\n' "$coincidencias" >&2
