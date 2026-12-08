@@ -22,6 +22,7 @@ En FortiGate, `port2` mantiene `allowaccess ping https ssh http`; no se debe alt
 - [`03-endpoint-windows/`](03-endpoint-windows/) — agente Wazuh en Windows Server 2022.
 - [`04-siem-wazuh/`](04-siem-wazuh/) — Docker, configuración, reglas locales, listas CDB e integración VirusTotal.
 - [`05-soar-respuesta-activa/`](05-soar-respuesta-activa/) — scripts de respuesta activa, integraciones y playbooks SOAR.
+- [`06-objetivo-excelencia/`](06-objetivo-excelencia/) — inteligencia de amenazas (CTI/VirusTotal) y contención perimetral autónoma.
 - [`honeypot-cowrie/`](honeypot-cowrie/) — despliegue contenedorizado de Cowrie en la DMZ.
 - [`pruebas-validacion/`](pruebas-validacion/) — escenarios de validación de extremo a extremo (Escenarios A, B y C).
 - [`scripts/`](scripts/) — sincronización desde Ubuntu y revisión preventiva de secretos.
