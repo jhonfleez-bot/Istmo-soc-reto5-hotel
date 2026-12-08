@@ -23,5 +23,6 @@ Para preservar la evidencia sin alterar los registros en producción, se realiza
 ## 4. Registro de Cadena de Custodia
 | Fecha y Hora | Acción Realizada | Entregado por | Recibido por | Ubicación Segura |
 | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-07 20:25` | Recolección inicial de `cowrie.json`, alertas Wazuh y captura de tráfico | `Jonathan Rodriguez (Arquitecto SOC)` | `Joncole Leon (Analista SOC)` | `UBU-SOC` (volumen cifrado) |
 | `2026-12-07 20:40` | Adquisición, sanitización de credenciales y empaquetado de evidencias | `Joncole Leon (Analista SOC)` | `Carlos Bernal (Líder GRC)` | Repositorio Git + respaldo local |
-| `2026-12-08 14:05` | Verificación de integridad y cierre de paquete de auditoría para defensa | `Carlos Bernal (Líder GRC)` | Docente EID1067 | `repo_reto5_final.zip` / GitHub `main` |
+| `2026-12-08 14:05` | Verificación de integridad y cierre de paquete de auditoría para defensa | `Jonathan Rodriguez` / `Carlos Bernal` | Docente EID1067 | `repo_reto5_final.zip` / GitHub `main` |
