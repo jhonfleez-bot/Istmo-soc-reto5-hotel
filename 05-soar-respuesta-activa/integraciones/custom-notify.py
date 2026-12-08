@@ -3,7 +3,7 @@ import sys
 import json
 import urllib.request
 
-ENDPOINT_URL = "https://formspree.io/f/xwlogqqv"
+ENDPOINT_URL = "https://formspree.io/f/<FORMSPREE_ID>"
 
 with open(sys.argv[1], "r") as f:
     alert = json.loads(f.read())

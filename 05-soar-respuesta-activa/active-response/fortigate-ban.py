@@ -2,7 +2,7 @@
 import os, sys, time, json, ssl, urllib.request, urllib.error
 from datetime import datetime, timezone
 
-FG_TOKEN = 'kty3dbxkGcxQfpcf9hrr39msc8kcQg'
+FG_TOKEN = os.environ.get('FORTIGATE_API_TOKEN', 'REDACTED_FORTIGATE_API_TOKEN')
 FG_URL = f'https://10.0.10.1/api/v2/monitor/user/banned/add_users?access_token={FG_TOKEN}'
 LOG_FILE = '/var/ossec/logs/active-responses.log'
 

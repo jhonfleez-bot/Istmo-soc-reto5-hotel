@@ -3,16 +3,11 @@
 set -u
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-# Detecta asignaciones plausibles de secretos, tokens Bearer, URL de webhook no
-# reemplazadas, direcciones de correo y cadenas hexadecimales largas.
-PATRONES='(api[_-]?key|access[_-]?token|password|passwd|secret|hook_url)[[:space:]]*[:=][[:space:]]*["\x27]?[[:alnum:]_./+=:-]{8,}|Bearer[[:space:]]+[[:alnum:]_.~+/=-]{12,}|https?://[^[:space:]"\x27]*/webhook/[[:alnum:]_-]{6,}|[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}|\b[[:xdigit:]]{32,}\b'
+PATRONES='([[:alnum:]_]*token|api[_-]?key|password|passwd|secret|hook_url)[[:space:]]*[:=][[:space:]]*["\x27]?[[:alnum:]_./+=:-]{8,}|Bearer[[:space:]]+[[:alnum:]_.~+/=-]{12,}|https?://[^[:space:]"\x27]*/webhook/[[:alnum:]_-]{6,}|https?://formspree\.io/f/[[:alnum:]_-]{6,}|[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}|\b[[:xdigit:]]{32,}\b'
 
-# Se analiza el árbol de trabajo (incluidos archivos ignorados como .env), pero
-# no el directorio Git ni este propio script. Los patrones documentados con
-# placeholders explícitos se filtran para que no sean falsos positivos.
 coincidencias="$(find "$ROOT" -type f ! -path "$ROOT/.git/*" ! -path "$ROOT/scripts/check-secretos.sh" -print0 \
   | xargs -0 -r grep -nI -E "$PATRONES" 2>/dev/null \
-  | grep -Ev 'REDACTED_(VT_API_KEY|FORTIGATE_API_TOKEN|SMTP_APP_PASSWORD)|webhook_<ID>' || true)"
+  | grep -Ev 'REDACTED_(VT_API_KEY|FORTIGATE_API_TOKEN|SMTP_APP_PASSWORD)|webhook_<ID>|<FORMSPREE_ID>|tu-correo@ejemplo\.com|example\.wazuh\.com' || true)"
 
 if [[ -n "$coincidencias" ]]; then
   printf 'ERROR: posibles secretos o datos sensibles encontrados:\n%s\n' "$coincidencias" >&2
