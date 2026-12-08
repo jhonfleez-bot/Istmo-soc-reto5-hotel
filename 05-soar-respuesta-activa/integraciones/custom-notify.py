@@ -19,7 +19,7 @@ shasum = alert.get("data", {}).get("shasum", "N/A")
 ts = alert.get("timestamp", "")
 
 payload = {
-    "email": "jhon.fleez@gmail.com",
+    "email": "tu-correo@ejemplo.com",
     "_subject": f"[SOC] Alerta {rule_id} - IP {src_ip}",
     "regla": f"{rule_id} (Nivel {level})",
     "descripcion": desc,
