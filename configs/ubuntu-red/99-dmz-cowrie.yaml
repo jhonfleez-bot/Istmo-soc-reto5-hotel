@@ -1,0 +1,14 @@
+network:
+  version: 2
+  ethernets:
+    ens37:
+      dhcp4: no
+      addresses: [172.16.10.20/24]
+      routes:
+        - to: default
+          via: 172.16.10.1
+          table: 100
+      routing-policy:
+        - from: 172.16.10.20/32
+          table: 100
+          priority: 100

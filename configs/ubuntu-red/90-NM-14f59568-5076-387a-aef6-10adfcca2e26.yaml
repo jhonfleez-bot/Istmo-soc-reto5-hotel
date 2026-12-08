@@ -1,0 +1,21 @@
+network:
+  version: 2
+  ethernets:
+    ens33:
+      renderer: NetworkManager
+      match: {}
+      addresses:
+      - "10.0.10.10/24"
+      nameservers:
+        addresses:
+        - 8.8.8.8
+      networkmanager:
+        uuid: "14f59568-5076-387a-aef6-10adfcca2e26"
+        name: "netplan-ens33"
+        passthrough:
+          connection.timestamp: "1792538147"
+          ipv4.address1: "10.0.10.10/24,10.0.10.1"
+          ipv4.method: "manual"
+          ipv6.method: "disabled"
+          ipv6.ip6-privacy: "-1"
+          proxy._: ""

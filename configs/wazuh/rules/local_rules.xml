@@ -1,0 +1,39 @@
+<group name="cowrie,honeypot,">
+  <rule id="100101" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="eventid" type="pcre2">^cowrie\.login\.(success|failed)$</field>
+    <description>Cowrie Honeypot: Actividad de inicio de sesión SSH desde $(src_ip) (usuario: $(username))</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+  <rule id="100102" level="11">
+    <decoded_as>json</decoded_as>
+    <field name="eventid" type="pcre2">^cowrie\.command\.input$</field>
+    <description>Cowrie Honeypot: Comando ejecutado por atacante $(src_ip): $(input)</description>
+    <mitre>
+      <id>T1059.004</id>
+    </mitre>
+  </rule>
+
+  <rule id="100103" level="12">
+    <decoded_as>json</decoded_as>
+    <field name="eventid" type="pcre2">^cowrie\.session\.file_(download|upload)$</field>
+    <description>Cowrie Honeypot: Transferencia/descarga de archivo detectada desde $(src_ip)</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+  </rule>
+</group>
+
+<group name="cowrie,cti,">
+  <rule id="100104" level="13">
+    <if_sid>100101, 100102, 100103</if_sid>
+    <list field="src_ip" lookup="address_match_key">etc/lists/ioc-atacantes</list>
+    <description>CTI MATCH: IP atacante $(src_ip) identificada en lista local de IOC tras interactuar con Cowrie</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+</group>
