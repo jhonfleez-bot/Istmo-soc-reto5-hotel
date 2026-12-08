@@ -3,6 +3,7 @@
 ## 1. Identificación del Proyecto
 - **Asignatura:** Técnicas de Seguridad Informática I (EID1067) — ITSE
 - **Reto asignado:** Reto 5 — *"Anzuelo en el hotel"*
+- **Equipo de trabajo:** Azure Force (Jonathan Rodriguez, Joncole Leon, Carlos Bernal)
 - **Organización simulada:** Hotel Casa Bahía (hotel boutique en Casco Viejo, Panamá)
 - **Funciones NIST CSF 2.0 priorizadas:** **Detectar (DE)** y **Responder (RS)**
 
@@ -35,7 +36,7 @@ El Hotel Casa Bahía depende de su plataforma digital de reservas y servicios en
 ## 7. Matriz RACI del Equipo (Roles de Liderazgo)
 *Nota: Los roles establecen liderazgo técnico; todos los integrantes dominan la arquitectura completa para la defensa.*
 
-| Actividad / Entregable | Ing. Infraestructura Defensiva (`[Integrante 1]`) | Analista SOC (`[Integrante 2]`) | Líder de Respuesta y GRC (`[Integrante 3]`) |
+| Actividad / Entregable | Ing. Infraestructura Defensiva (`Jonathan Rodriguez`) | Analista SOC (`Joncole Leon`) | Líder de Respuesta y GRC (`Carlos Bernal`) |
 | :--- | :---: | :---: | :---: |
 | Segmentación VMware, PBR Ubuntu y políticas FortiGate-VM (`port1`–`port3`) | **R / A** | C | I |
 | Despliegue de Cowrie Honeypot en DMZ y agente Wazuh en `WIN-SRV22` | **R / A** | C | I |
