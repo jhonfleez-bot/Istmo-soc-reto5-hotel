@@ -13,3 +13,4 @@
 - [`arquitectura/`](arquitectura/) — Topología lógica final del laboratorio.
 - [`evidencias-incidentes/`](evidencias-incidentes/) — Bitácora técnica de resolución de incidencias.
 - [`evidencias-linea-base/`](evidencias-linea-base/) — Estado base previo al despliegue.
+- 
