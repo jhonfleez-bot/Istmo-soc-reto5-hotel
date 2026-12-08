@@ -3,9 +3,7 @@
 ```text
 Proyecto: Istmo SOC — Reto 5 (Hotel Casa Bahía)
 Equipo:   Azure Force (Jonathan Rodriguez, Joncole Leon, Carlos Bernal)
-**2.**
-```bash
-cat << 'EOF' >> docs/Guia_Despliegue_y_Verificacion.md
+```
 
 ## Paso 1: Red y PBR en UBU-SOC
 
@@ -14,11 +12,9 @@ cat << 'EOF' >> docs/Guia_Despliegue_y_Verificacion.md
 sudo cp 01-dmz-segmentacion/ubuntu-pbr/netplan/*.yaml /etc/netplan/
 sudo chmod 600 /etc/netplan/*.yaml && sudo netplan apply
 ip -br addr show ens33 ens37 && ip rule show && ip route show table 100
-**3.**
-```bash
-cat << 'EOF' >> docs/Guia_Despliegue_y_Verificacion.md
+```
 
-## Paso 2: Configuración FortiGate-VM (CLI)
+## Paso 2: Configuración Perimetral en FortiGate-VM (CLI)
 
 ```text
 # 1. VMware: port1 (WAN), port2 (LAN 10.0.10.1), port3 (DMZ 172.16.10.1)
@@ -46,6 +42,7 @@ config firewall vip
         set mappedport 2222
     next
 end
+
 # 3. Políticas de firewall (1: LAN-a-WAN, 2: WAN-a-DMZ, 3: DMZ-a-LAN):
 config firewall policy
     edit 1
@@ -86,24 +83,18 @@ end
 get system interface physical
 show firewall vip
 show firewall policy
-**12.**
-```bash
-cat << 'EOF' >> docs/Guia_Despliegue_y_Verificacion.md
+```
 
 ## Paso 3: Honeypot Cowrie en DMZ
 
 ```bash
-# 1. Levantar cowrie-honeypot en 172.16.10.20:2222:
 cd ~/istmo-soc-reto5-hotel-casa-bahia/honeypot-cowrie
 sudo docker compose up -d && sudo docker ps --filter "name=cowrie-honeypot"
-**13.**
-```bash
-cat << 'EOF' >> docs/Guia_Despliegue_y_Verificacion.md
+```
 
 ## Paso 4: Wazuh SIEM, Reglas, CDB y VirusTotal
 
 ```bash
-# 1. Levantar Wazuh y cargar ossec.conf y local_rules.xml:
 cd ~/istmo-soc-reto5-hotel-casa-bahia/04-siem-wazuh/docker && sudo docker compose up -d
 cd ~/istmo-soc-reto5-hotel-casa-bahia/04-siem-wazuh
 sudo docker cp config/ossec.conf single-node-wazuh.manager-1:/var/ossec/etc/ossec.conf
@@ -111,18 +102,33 @@ sudo docker cp rules/local_rules.xml single-node-wazuh.manager-1:/var/ossec/etc/
 sudo docker cp lists/ioc-atacantes single-node-wazuh.manager-1:/var/ossec/etc/lists/ioc-atacantes
 sudo docker exec single-node-wazuh.manager-1 /var/ossec/bin/wazuh-makelists
 sudo docker restart single-node-wazuh.manager-1
-**15.**
-```bash
-cat << 'EOF' >> docs/Guia_Despliegue_y_Verificacion.md
+```
 
 ## Paso 5: Shuffle SOAR y Respuesta Activa FortiGate
 
 ```bash
-# 1. Levantar Shuffle SOAR ([http://10.0.10.10:3001](http://10.0.10.10:3001)):
 cd ~/istmo-soc-reto5-hotel-casa-bahia/05-soar-respuesta-activa/shuffle && sudo docker compose up -d
 curl -s -o /dev/null -w "Shuffle HTTP: %{http_code}\n" [http://127.0.0.1:3001](http://127.0.0.1:3001)
-# 2. Instalar fortigate-ban.py (750 root:wazuh) y reiniciar Wazuh:
 cd ~/istmo-soc-reto5-hotel-casa-bahia/05-soar-respuesta-activa
 sudo docker cp active-response/fortigate-ban.py single-node-wazuh.manager-1:/var/ossec/active-response/bin/fortigate-ban.py
-# 2. En CLI de FortiGate-VM: diagnose user banned-ip list
+sudo docker exec single-node-wazuh.manager-1 chown root:wazuh /var/ossec/active-response/bin/fortigate-ban.py
+sudo docker exec single-node-wazuh.manager-1 chmod 750 /var/ossec/active-response/bin/fortigate-ban.py
+sudo docker restart single-node-wazuh.manager-1
+```
+
+## Paso 6: Agente Windows Server 2022 (WIN-SRV22)
+
+```powershell
+New-NetIPAddress -InterfaceAlias "Ethernet0" -IPAddress 10.0.10.15 -PrefixLength 24 -DefaultGateway 10.0.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet0" -ServerAddresses 8.8.8.8,1.1.1.1
+msiexec.exe /i wazuh-agent-4.8.0-1.msi /q WAZUH_MANAGER="10.0.10.10" WAZUH_AGENT_NAME="WIN-SRV22"
+NET START WazuhSvc
+```
+
+## Paso 7: Auditoría y Comprobación en Vivo
+
+```bash
+bash ~/istmo-soc-reto5-hotel-casa-bahia/scripts/verificar-estado.sh
+sudo docker exec single-node-wazuh.manager-1 tail -n 20 /var/ossec/logs/alerts/alerts.json
+# En CLI de FortiGate-VM: diagnose user banned-ip list
 ```
