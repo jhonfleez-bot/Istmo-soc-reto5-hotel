@@ -1,9 +1,15 @@
-# Documentación Técnica y Anexos – Reto 5 (Istmo SOC)
+# Documentación Técnica y Entregables — Reto 5 (Hotel Casa Bahía)
 
-Índice de la documentación consolidada del proyecto **Hotel Casa Bahía**:
-
-- [`Documentacion_Tecnica_Final.md`](Documentacion_Tecnica_Final.md) — documento maestro completo (secciones 1 a 11 y Anexo A).
-- [`indice-de-figuras.md`](indice-de-figuras.md) — tabla maestra de las **130 evidencias** (`figura-001` a `figura-130`).
-- [`arquitectura/README.md`](arquitectura/README.md) — diagrama de topología lógica final (**Figura 001**).
-- [`evidencias-incidentes/README.md`](evidencias-incidentes/README.md) — bitácora ilustrada de incidentes técnicos (**Figuras 114 a 125**).
-- [`evidencias-linea-base/README.md`](evidencias-linea-base/README.md) — evidencias ilustradas de la línea base inicial (**Figuras 126 a 130**).
+- [`Documentacion_Tecnica_Final.md`](Documentacion_Tecnica_Final.md) — Memoria técnica completa de despliegue, configuración, pruebas e incidentes.
+- [`indice-de-figuras.md`](indice-de-figuras.md) — Índice maestro de las 130 evidencias capturadas.
+- [`entregables-reto5/`](entregables-reto5/) — Documentación GRC, CTI, Respuesta a Incidentes y Forense del **Reto 5 ("Anzuelo en el hotel")**:
+  - [`01-Ficha-Reto5-RACI.md`](entregables-reto5/01-Ficha-Reto5-RACI.md)
+  - [`02-Inventario-Criticidad-Hotel-Casa-Bahia.md`](entregables-reto5/02-Inventario-Criticidad-Hotel-Casa-Bahia.md)
+  - [`03-Postura-Hardening-10-Controles.md`](entregables-reto5/03-Postura-Hardening-10-Controles.md)
+  - [`04-Perfil-Atacante-CTI.md`](entregables-reto5/04-Perfil-Atacante-CTI.md)
+  - [`05-IRP-Playbook-Tabletop-MTTD-MTTR.md`](entregables-reto5/05-IRP-Playbook-Tabletop-MTTD-MTTR.md)
+  - [`06-Informe-Forense-Cadena-Custodia.md`](entregables-reto5/06-Informe-Forense-Cadena-Custodia.md)
+  - [`07-Informe-Ejecutivo-y-Anexos.md`](entregables-reto5/07-Informe-Ejecutivo-y-Anexos.md)
+- [`arquitectura/`](arquitectura/) — Topología lógica final del laboratorio.
+- [`evidencias-incidentes/`](evidencias-incidentes/) — Bitácora técnica de resolución de incidencias.
+- [`evidencias-linea-base/`](evidencias-linea-base/) — Estado base previo al despliegue.
